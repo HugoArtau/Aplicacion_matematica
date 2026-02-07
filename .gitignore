@@ -1,0 +1,15 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
+
+# --- Entorno y Secretos ---
+.env
+.pytest_cache/
+.vscode/
+.idea/
