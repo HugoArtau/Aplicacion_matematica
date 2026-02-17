@@ -1,5 +1,8 @@
 # --- Python ---
+<<<<<<< HEAD
 banco.db
+=======
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
 __pycache__/
 *.py[cod]
 *$py.class
@@ -8,7 +11,11 @@ venv/
 ENV/
 build/
 dist/
+<<<<<<< HEAD
 imagenes/
+=======
+
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
 # --- Entorno y Secretos ---
 .env
 .pytest_cache/

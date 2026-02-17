@@ -31,7 +31,11 @@ class DatabaseManager:
             return cursor.fetchall()
 
     def _create_tables(self):
+<<<<<<< HEAD
         """Inicializa la estructura de la base de datos y realiza migraciones si es necesario."""
+=======
+        """Inicializa la estructura de la base de datos."""
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
         queries = [
             """CREATE TABLE IF NOT EXISTS asignaturas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -51,7 +55,10 @@ class DatabaseManager:
                 enunciado TEXT,
                 path_imagen_enunciado TEXT,
                 opciones_json TEXT,
+<<<<<<< HEAD
                 respuesta_correcta TEXT, -- Nueva columna para la clave de respuesta
+=======
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
                 FOREIGN KEY (objetivo_id) REFERENCES objetivos (id)
             )"""
         ]
@@ -60,6 +67,7 @@ class DatabaseManager:
             cursor = conn.cursor()
             for query in queries:
                 cursor.execute(query)
+<<<<<<< HEAD
             
             # Migración: Verificar si existe la columna respuesta_correcta, si no, agregarla
             cursor.execute("PRAGMA table_info(preguntas)")
@@ -68,6 +76,8 @@ class DatabaseManager:
                 print("DEBUG: Migrando base de datos... Añadiendo columna respuesta_correcta")
                 cursor.execute("ALTER TABLE preguntas ADD COLUMN respuesta_correcta TEXT")
             
+=======
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
             print("DEBUG: Tablas verificadas/creadas correctamente.")
         finally:
             conn.close()
@@ -91,7 +101,11 @@ class DatabaseManager:
             conn.close()
 
     def obtener_asignaturas(self):
+<<<<<<< HEAD
         return self.consultar("SELECT id, nombre FROM asignaturas ORDER BY nombre")
+=======
+        return self.consultar("SELECT id, nombre FROM asignaturas")
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
 
     def agregar_objetivo(self, asig_id, nombre):
         conn = self._get_connection()
@@ -110,11 +124,19 @@ class DatabaseManager:
             conn.close()
 
     def obtener_objetivos_por_asignatura(self, asig_id):
+<<<<<<< HEAD
         return self.consultar("SELECT id, asignatura_id, nombre FROM objetivos WHERE asignatura_id = ? ORDER BY nombre", (asig_id,))
 
     def agregar_pregunta(self, objetivo_id, parcial, tipo, enunciado, img_enunciado, opciones, respuesta_correcta=None):
         """
         Inserta la pregunta incluyendo la respuesta correcta.
+=======
+        return self.consultar("SELECT id, asignatura_id, nombre FROM objetivos WHERE asignatura_id = ?", (asig_id,))
+
+    def agregar_pregunta(self, objetivo_id, parcial, tipo, enunciado, img_enunciado, opciones):
+        """
+        Inserta la pregunta. SI ESTA FUNCIÓN NO SE EJECUTA, NO HABRÁ DATOS.
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
         """
         opciones_json = json.dumps(opciones)
         conn = self._get_connection()
@@ -122,14 +144,24 @@ class DatabaseManager:
             cursor = conn.cursor()
             cursor.execute("BEGIN TRANSACTION")
             query = """INSERT INTO preguntas 
+<<<<<<< HEAD
                        (objetivo_id, parcial, tipo_pregunta, enunciado, path_imagen_enunciado, opciones_json, respuesta_correcta) 
                        VALUES (?, ?, ?, ?, ?, ?, ?)"""
             cursor.execute(query, (objetivo_id, parcial, tipo, enunciado, img_enunciado, opciones_json, respuesta_correcta))
+=======
+                       (objetivo_id, parcial, tipo_pregunta, enunciado, path_imagen_enunciado, opciones_json) 
+                       VALUES (?, ?, ?, ?, ?, ?)"""
+            cursor.execute(query, (objetivo_id, parcial, tipo, enunciado, img_enunciado, opciones_json))
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
             cursor.execute("COMMIT")
             nuevo_id = cursor.lastrowid
             print(f"--- CONFIRMACIÓN FÍSICA ---")
             print(f"ID Pregunta generada: {nuevo_id}")
+<<<<<<< HEAD
             print(f"Respuesta Correcta: {respuesta_correcta}")
+=======
+            print(f"Objetivo ID: {objetivo_id}")
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
             print(f"---------------------------")
             return nuevo_id
         except Exception as e:
@@ -137,6 +169,7 @@ class DatabaseManager:
             print(f"DEBUG ERROR EN PREGUNTA: {e}")
             raise e
         finally:
+<<<<<<< HEAD
             conn.close()
 
     # --- NUEVOS MÉTODOS PARA LA FASE 2 (BIBLIOTECA) ---
@@ -193,3 +226,6 @@ class DatabaseManager:
         """
         res = self.consultar(query, (p_id,))
         return res[0] if res else None
+=======
+            conn.close()
+>>>>>>> 2b24a9a7684f1b39059427ddbaa976530c6e032c
