@@ -1,0 +1,16 @@
+# --- Python ---
+banco.db
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
+imagenes/
+# --- Entorno y Secretos ---
+.env
+.pytest_cache/
+.vscode/
+.idea/
